@@ -1,10 +1,10 @@
 import { For, Show } from "solid-js";
 import preview from "../../../.storybook/preview.js";
 import {
-  createCameras,
-  createDevices,
-  createMicrophones,
-  createSpeakers,
+  useCameras,
+  useDevices,
+  useMicrophones,
+  useSpeakers,
 } from "@solid-primitives/devices";
 import readme from "../README.md?raw";
 import { Badge, colors, Container, font, StatRow } from "../../../.storybook/ui/index.js";
@@ -30,12 +30,12 @@ export const AllDevicesStory = meta.story({
     docs: {
       description: {
         story:
-          "`createDevices()` returns a reactive list of all `MediaDeviceInfo` objects enumerated by the browser. The list refreshes automatically on `devicechange` events — plug in or unplug a USB audio/video device to see it update live. Device labels are empty until the user grants camera or microphone permission.",
+          "`useDevices()` returns a reactive list of all `MediaDeviceInfo` objects enumerated by the browser. The list refreshes automatically on `devicechange` events — plug in or unplug a USB audio/video device to see it update live. Device labels are empty until the user grants camera or microphone permission.",
       },
     },
   },
   render: () => {
-    const devices = createDevices();
+    const devices = useDevices();
 
     return (
       <Container width={360}>
@@ -117,14 +117,14 @@ export const FilteredByTypeStory = meta.story({
     docs: {
       description: {
         story:
-          "`createMicrophones()`, `createSpeakers()`, and `createCameras()` are filtered views over `createDevices()`. Each memo uses a custom equality check so downstream computations only re-run when a device of that specific kind changes.",
+          "`useMicrophones()`, `useSpeakers()`, and `useCameras()` are filtered views over `useDevices()`. Each memo uses a custom equality check so downstream computations only re-run when a device of that specific kind changes.",
       },
     },
   },
   render: () => {
-    const microphones = createMicrophones();
-    const speakers = createSpeakers();
-    const cameras = createCameras();
+    const microphones = useMicrophones();
+    const speakers = useSpeakers();
+    const cameras = useCameras();
 
     const sectionLabel = (text: string, count: number) => (
       <div

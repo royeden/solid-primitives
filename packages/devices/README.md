@@ -25,44 +25,44 @@ pnpm add @solid-primitives/devices
 
 ## How to use it
 
-### `createDevices`
+### `useDevices`
 
 Returns a reactive accessor for the full list of [`MediaDeviceInfo`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDeviceInfo) objects available to the browser. The list updates automatically whenever devices are added or removed.
 
 ```ts
-import { createDevices } from "@solid-primitives/devices";
+import { useDevices } from "@solid-primitives/devices";
 
-const devices = createDevices();
+const devices = useDevices();
 // => Accessor<MediaDeviceInfo[]>
 
 createEffect(() => console.log(devices()));
 ```
 
-### `createMicrophones` / `createSpeakers` / `createCameras`
+### `useMicrophones` / `useSpeakers` / `useCameras`
 
 Filtered convenience primitives that each return an accessor for a specific device kind. Each one only re-runs downstream computations when a device of its own kind changes — devices of other kinds changing do not trigger updates.
 
 ```ts
-import { createMicrophones, createSpeakers, createCameras } from "@solid-primitives/devices";
+import { useMicrophones, useSpeakers, useCameras } from "@solid-primitives/devices";
 
-const microphones = createMicrophones();
+const microphones = useMicrophones();
 // => Accessor<MediaDeviceInfo[]>  (kind === "audioinput")
 
-const speakers = createSpeakers();
+const speakers = useSpeakers();
 // => Accessor<MediaDeviceInfo[]>  (kind === "audiooutput")
 
-const cameras = createCameras();
+const cameras = useCameras();
 // => Accessor<MediaDeviceInfo[]>  (kind === "videoinput")
 ```
 
 ## API
 
 ```ts
-function createDevices(): Accessor<MediaDeviceInfo[]>;
+function useDevices(): Accessor<MediaDeviceInfo[]>;
 
-function createMicrophones(): Accessor<MediaDeviceInfo[]>;
-function createSpeakers(): Accessor<MediaDeviceInfo[]>;
-function createCameras(): Accessor<MediaDeviceInfo[]>;
+function useMicrophones(): Accessor<MediaDeviceInfo[]>;
+function useSpeakers(): Accessor<MediaDeviceInfo[]>;
+function useCameras(): Accessor<MediaDeviceInfo[]>;
 ```
 
 All four primitives:

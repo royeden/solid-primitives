@@ -80,7 +80,7 @@
   { "package": "destructure", "exports": ["destructure"] },
   {
     "package": "devices",
-    "exports": ["createDevices", "createMicrophones", "createSpeakers", "createCameras"]
+    "exports": ["useDevices", "useMicrophones", "useSpeakers", "useCameras"]
   },
   {
     "package": "event-bus",

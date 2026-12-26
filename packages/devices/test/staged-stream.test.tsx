@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { affects, createRoot, flush, refresh } from "solid-js";
-import { createDevices, createMicrophones } from "../src/index.ts";
+import { useDevices, useMicrophones } from "../src/index.ts";
 import {
   expectInvariant,
   runReaderScenario,
@@ -65,11 +65,11 @@ const shared = (create: string) => `const list = ${create}();
 
 describe("devices hydration value invariant (staged stream)", () => {
   for (const setupRead of [true, false]) {
-    it(`createDevices read by the shell and both boundaries (setup read: ${setupRead})`, async () => {
+    it(`useDevices read by the shell and both boundaries (setup read: ${setupRead})`, async () => {
       const report = await runReaderScenario(
         {
-          module: `import { createDevices } from "@solid-primitives/devices";`,
-          setup: shared("createDevices"),
+          module: `import { useDevices } from "@solid-primitives/devices";`,
+          setup: shared("useDevices"),
           setupRead,
           makeLive,
         },
@@ -81,11 +81,11 @@ describe("devices hydration value invariant (staged stream)", () => {
 
     // The microphone list is already live once enumerateDevices() resolves during hydration; no
     // later change is needed for the shell to pick it up.
-    it(`createMicrophones read by the shell and both boundaries (setup read: ${setupRead})`, async () => {
+    it(`useMicrophones read by the shell and both boundaries (setup read: ${setupRead})`, async () => {
       const report = await runReaderScenario(
         {
-          module: `import { createMicrophones } from "@solid-primitives/devices";`,
-          setup: shared("createMicrophones"),
+          module: `import { useMicrophones } from "@solid-primitives/devices";`,
+          setup: shared("useMicrophones"),
           setupRead,
         },
         import.meta.dirname,
@@ -95,14 +95,14 @@ describe("devices hydration value invariant (staged stream)", () => {
     });
 
     // A list created inside each boundary, whose enumeration starts during that boundary's claim.
-    it(`createDevices created in each boundary (setup read: ${setupRead})`, async () => {
+    it(`useDevices created in each boundary (setup read: ${setupRead})`, async () => {
       const report = await runReaderScenario(
         {
-          module: `import { createDevices } from "@solid-primitives/devices";`,
-          setup: `const list = createDevices();
+          module: `import { useDevices } from "@solid-primitives/devices";`,
+          setup: `const list = useDevices();
   const read = () => list().length;
   const makeLateRead = () => {
-    const own = createDevices();
+    const own = useDevices();
     return () => own().length;
   };`,
           setupRead,
@@ -117,14 +117,14 @@ describe("devices hydration value invariant (staged stream)", () => {
 
   // Structural branching: <For each={devices()}> transitions from server fallback to live items
   // in both the shell and streamed boundaries without breaking sibling hydration.
-  it("<For each={createDevices()}> hydrates cleanly across shell and streamed boundaries", async () => {
+  it("<For each={useDevices()}> hydrates cleanly across shell and streamed boundaries", async () => {
     const stream = await renderStagedStream(
       `import { createMemo, For, Loading } from "solid-js";
-import { createDevices } from "@solid-primitives/devices";
+import { useDevices } from "@solid-primitives/devices";
 const wait = (ms: number, v: string) => new Promise<string>(r => setTimeout(() => r(v), ms));
 const g = globalThis as any;
 g.__sibs = {};
-function List(props: { id: string; devices: ReturnType<typeof createDevices> }) {
+function List(props: { id: string; devices: ReturnType<typeof useDevices> }) {
   return (
     <section id={props.id}>
       <ul>
@@ -137,7 +137,7 @@ function List(props: { id: string; devices: ReturnType<typeof createDevices> }) 
   );
 }
 export default function App() {
-  const devices = createDevices();
+  const devices = useDevices();
   const a = createMemo(async () => wait(30, "A"));
   const b = createMemo(async () => wait(300, "B"));
   return (
@@ -178,11 +178,11 @@ export default function App() {
     }
   });
 
-  it("createDevices and createMicrophones return real Solid sources accepted by affects() and refresh()", async () => {
+  it("useDevices and useMicrophones return real Solid sources accepted by affects() and refresh()", async () => {
     let dispose!: () => void;
     const [devices, mics] = createRoot(d => {
       dispose = d;
-      return [createDevices(), createMicrophones()] as const;
+      return [useDevices(), useMicrophones()] as const;
     });
     try {
       expect(() => affects(devices)).not.toThrow();

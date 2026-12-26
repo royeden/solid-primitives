@@ -13,7 +13,7 @@ import { createSingletonRoot } from "@solid-primitives/rootless";
  *
  * Due to media device event listeners not firing until permissions are granted, you should request permissions before mounting / accessing this signal.
  */
-export const createDevices: () => Accessor<MediaDeviceInfo[]> = createSingletonRoot(() => {
+export const useDevices: () => Accessor<MediaDeviceInfo[]> = createSingletonRoot(() => {
   if (isServer) {
     return () => [] as MediaDeviceInfo[];
   }
@@ -41,11 +41,11 @@ const equalDeviceLists = (prev: MediaDeviceInfo[], next: MediaDeviceInfo[]) =>
  *
  * Without a device, you cannot get permissions, as requesting permissions requires requesting a stream on any device of the kind.
  */
-export const createMicrophones = (): Accessor<MediaDeviceInfo[]> => {
+export const useMicrophones = (): Accessor<MediaDeviceInfo[]> => {
   if (isServer) {
     return () => [] as MediaDeviceInfo[];
   }
-  const devices = createDevices();
+  const devices = useDevices();
   return createMemo(() => devices().filter(device => device.kind === "audioinput"), {
     name: "microphones",
     equals: equalDeviceLists,
@@ -62,11 +62,11 @@ export const createMicrophones = (): Accessor<MediaDeviceInfo[]> => {
  *
  * Microphone permissions automatically include speaker permissions. You can use the device id of the speaker to use the setSinkId-API of any audio tag.
  */
-export const createSpeakers = (): Accessor<MediaDeviceInfo[]> => {
+export const useSpeakers = (): Accessor<MediaDeviceInfo[]> => {
   if (isServer) {
     return () => [] as MediaDeviceInfo[];
   }
-  const devices = createDevices();
+  const devices = useDevices();
   return createMemo(() => devices().filter(device => device.kind === "audiooutput"), {
     name: "speakers",
     equals: equalDeviceLists,
@@ -83,11 +83,11 @@ export const createSpeakers = (): Accessor<MediaDeviceInfo[]> => {
  *
  * Without a device, you cannot get permissions, as requesting permissions requires requesting a stream on any device of the kind.
  */
-export const createCameras = (): Accessor<MediaDeviceInfo[]> => {
+export const useCameras = (): Accessor<MediaDeviceInfo[]> => {
   if (isServer) {
     return () => [] as MediaDeviceInfo[];
   }
-  const devices = createDevices();
+  const devices = useDevices();
   return createMemo(() => devices().filter(device => device.kind === "videoinput"), {
     name: "cameras",
     equals: equalDeviceLists,

@@ -16,10 +16,10 @@
     "name": "devices",
     "stage": 3,
     "list": [
-      "createDevices",
-      "createMicrophones",
-      "createSpeakers",
-      "createCameras"
+      "useDevices",
+      "useMicrophones",
+      "useSpeakers",
+      "useCameras"
     ],
     "category": "Display & Media",
     "gzip": 379

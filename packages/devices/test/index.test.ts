@@ -1,7 +1,7 @@
 import "./setup";
 import { describe, it, expect } from "vitest";
 import { createEffect, createRoot } from "solid-js";
-import { createDevices, createMicrophones, createSpeakers, createCameras } from "../src/index.js";
+import { useDevices, useMicrophones, useSpeakers, useCameras } from "../src/index.js";
 
 let fakeDeviceCount = 0;
 const fakeDeviceInfo = (overrides: Partial<MediaDeviceInfo> = {}): MediaDeviceInfo => ({
@@ -29,7 +29,7 @@ describe("devices", () => {
             fakeDeviceInfo({ kind: "videoinput" }),
           ];
           setDevices(deviceFakes);
-          const devices = createDevices();
+          const devices = useDevices();
           createEffect(
             () => devices(),
             val => {
@@ -53,7 +53,7 @@ describe("devices", () => {
             fakeDeviceInfo({ kind: "videoinput" }),
           ];
           setDevices(deviceFakes);
-          const microphones = createMicrophones();
+          const microphones = useMicrophones();
           createEffect(
             () => microphones(),
             val => {
@@ -77,7 +77,7 @@ describe("devices", () => {
             fakeDeviceInfo({ kind: "videoinput" }),
           ];
           setDevices(deviceFakes);
-          const speakers = createSpeakers();
+          const speakers = useSpeakers();
           createEffect(
             () => speakers(),
             val => {
@@ -101,7 +101,7 @@ describe("devices", () => {
             fakeDeviceInfo({ kind: "videoinput" }),
           ];
           setDevices(deviceFakes);
-          const cameras = createCameras();
+          const cameras = useCameras();
           createEffect(
             () => cameras(),
             val => {
@@ -125,7 +125,7 @@ describe("devices", () => {
             fakeDeviceInfo({ kind: "videoinput" }),
           ];
           setDevices(deviceFakes.slice(0, 1));
-          const devices = createDevices();
+          const devices = useDevices();
           let initialized = false;
           createEffect(
             () => devices(),

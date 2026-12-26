@@ -2,15 +2,15 @@ import { type Component, For, Show } from "solid-js";
 
 import {
   createAccelerometer,
-  createCameras,
-  createMicrophones,
-  createSpeakers,
+  useCameras,
+  useMicrophones,
+  useSpeakers,
 } from "../src/index.js";
 import { createPermission } from "../../permission/src/index.js";
 import { createMediaPermissionRequest } from "../../stream/src/index.js";
 
 const Cameras: Component = () => {
-  const cameras = createCameras();
+  const cameras = useCameras();
   return (
     <>
       <h3>Cameras</h3>
@@ -24,8 +24,8 @@ const Cameras: Component = () => {
 };
 
 const AudioDevices: Component = () => {
-  const microphones = createMicrophones();
-  const speakers = createSpeakers();
+  const microphones = useMicrophones();
+  const speakers = useSpeakers();
   return (
     <>
       <h3>Microphones</h3>

@@ -26,17 +26,17 @@ afterAll(() => {
   else delete (navigator as any).mediaDevices;
 });
 
-const imports = `import { createDevices, createMicrophones, createSpeakers, createCameras } from "@solid-primitives/devices";`;
+const imports = `import { useDevices, useMicrophones, useSpeakers, useCameras } from "@solid-primitives/devices";`;
 
 // The server returns an empty list and creates no reactive nodes; the client's filtering memos
 // must be transparent, or every later sibling misses its hydration id (#1181). Every list reads
 // empty while hydrating, as on the server, and fills in once the devices are enumerated.
 describe("devices hydration", () => {
   it.each([
-    ["createDevices", 3],
-    ["createMicrophones", 1],
-    ["createSpeakers", 1],
-    ["createCameras", 1],
+    ["useDevices", 3],
+    ["useMicrophones", 1],
+    ["useSpeakers", 1],
+    ["useCameras", 1],
   ] as const)("%s keeps later siblings hydrating", (name, count) =>
     expectPrimitiveHydrates(
       {
@@ -54,10 +54,10 @@ describe("devices hydration", () => {
 });
 
 const counts = [
-  ["createDevices", 3],
-  ["createMicrophones", 1],
-  ["createSpeakers", 1],
-  ["createCameras", 1],
+  ["useDevices", 3],
+  ["useMicrophones", 1],
+  ["useSpeakers", 1],
+  ["useCameras", 1],
 ] as const;
 
 // `holdHydration` keeps the page's hydration in progress, as a pending streamed boundary does.
